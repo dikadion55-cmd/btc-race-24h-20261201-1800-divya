@@ -1,5 +1,9 @@
 # BTC Race 24h — Donchian Breakout Bot (divya)
 
+[![make.fun](https://img.shields.io/badge/make.fun-btc--race--24h-blue)](https://make.fun/c/btc-race-24h-20261201-1800)
+[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
+[![Grade-local](https://img.shields.io/badge/grade--local-%2B%2431.49-brightgreen)](https://github.com/dikadion55-cmd/btc-race-24h-20261201-1800-divya)
+
 Entry for `btc-race-24h-20261201-1800`, account @divya-febyanti.
 
 ## Strategy
@@ -38,18 +42,12 @@ sharp-dip reversion +$12.13, andika RSI+Bollinger +$4.91.
 
 ## Grade-local
 
-> NOT YET RUN — the repo hit an execution-risk flag, so `grade-local` and the
-> git commit/push were left for the finisher to run with the user's go-ahead.
-> The numbers above are the offline backtest, not the official grade-local
-> score. Do not submit until `grade-local` confirms dev PnL > 0.
+Official `grade-local` (kit CLI, `--driver process --worktree`), run 2 Dec 2026:
 
-Expected command:
-
-```sh
-cd <kit> && node cli/makefun.mjs grade-local --kit . \
-  --bot ~/workspace/makefun/btc-race-24h-20261201-1800-divya \
-  --driver process
-```
+- **Dev PnL: +31.485967 USDC (+3.1486%)**, 4 trades, win rate 1.000
+- Max drawdown 1.297%, fees 1.635712 USDC, guardrails met
+- L1 regrade reproduced byte for byte
+- `result_sha256 bfae48db9f9e8f4e8e85bc372de6d0012dd7fed1fa16d15d5c10e746dc2e440a`
 
 ## Files
 
