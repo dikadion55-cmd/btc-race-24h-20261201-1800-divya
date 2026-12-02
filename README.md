@@ -1,0 +1,58 @@
+# BTC Race 24h — Donchian Breakout Bot (divya)
+
+Entry for `btc-race-24h-20261201-1800`, account @divya-febyanti.
+
+## Strategy
+
+Long-only Donchian breakout on 1-minute cbBTC/USDC bars, one position, full size:
+
+- **Buy** 100% of cash when a bar's close breaks above the highest HIGH of the
+  previous 120 bars (2 hours). A close above a 2-hour high is a real breakout,
+  not 1-minute noise.
+- **Sell** the whole position when a close breaks below the lowest LOW of the
+  previous 120 bars, or when the close falls 1.5% below the highest close seen
+  since entry (trailing stop — free insurance for a hard reversal; it never
+  fired on the dev window).
+- Orders decided on bar `t` fill at the open of `t+1`; every signal uses only
+  bars already closed. All decisions are integer (`bigint`) comparisons, so
+  two runs produce byte-identical action logs. `max_slippage_bps` is 500.
+- Missing minutes (no CBBTC bar) are never double-counted in the lookback.
+
+## Dev-window result (offline backtest, exact fill model)
+
+Tuned offline against the kit's dev bars with the harness's exact fill math
+(4 bps fee, 2 bps slippage, constant-product impact vs each bar's open depth):
+
+| Config | Net PnL | Trades | Max DD |
+|---|---|---|---|
+| Donchian N=120, bar extremes, full size | **+$31.49** | 4 | 1.30% |
+| Buy-and-hold (reference) | +$22.75 | 1 | — |
+
+Stability across halves: first half +$30.65 (2 trades), second half +$2.98
+(2 trades) — positive in both halves. Nearby settings (N=150: +$28.43,
+N=180: +$27.10, N=120 exit-60: +$25.62) are also positive, so the result is
+not a knife-edge fit to one parameter value.
+
+Sibling calibration on the same window: zeon EMA trend +$22.21, pecut
+sharp-dip reversion +$12.13, andika RSI+Bollinger +$4.91.
+
+## Grade-local
+
+> NOT YET RUN — the repo hit an execution-risk flag, so `grade-local` and the
+> git commit/push were left for the finisher to run with the user's go-ahead.
+> The numbers above are the offline backtest, not the official grade-local
+> score. Do not submit until `grade-local` confirms dev PnL > 0.
+
+Expected command:
+
+```sh
+cd <kit> && node cli/makefun.mjs grade-local --kit . \
+  --bot ~/workspace/makefun/btc-race-24h-20261201-1800-divya \
+  --driver process
+```
+
+## Files
+
+- `main.ts` — the bot (uses the kit SDK shim in `vendor/makefun-bars.ts`,
+  copied verbatim per RULES.txt; the shim is exempt from authorship counts).
+- `.makefun/owner.json` — claim file naming the divya wallet.
