@@ -1,8 +1,8 @@
 # BTC Race 24h — Donchian Breakout Bot (divya)
 
-[![make.fun](https://img.shields.io/badge/make.fun-btc--race--24h-blue)](https://make.fun/c/btc-race-24h-20261201-1800)
-[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
-[![Grade-local](https://img.shields.io/badge/grade--local-%2B%2431.49-brightgreen)](https://github.com/dikadion55-cmd/btc-race-24h-20261201-1800-divya)
+[![make.fun · btc-race-24h-20261201-1800](https://make.fun/badge/btc-race-24h-20261201-1800.svg)](https://make.fun/bounty/btc-race-24h-20261201-1800?utm_source=github&utm_medium=readme&utm_campaign=btc-race-24h-20261201-1800)
+[![rank](https://make.fun/badge/btc-race-24h-20261201-1800/dikadion55-cmd/btc-race-24h-20261201-1800-divya/rank.svg)](https://make.fun/bounty/btc-race-24h-20261201-1800/leaderboard?utm_source=github&utm_medium=readme&utm_campaign=btc-race-24h-20261201-1800)
+[![reward](https://make.fun/badge/btc-race-24h-20261201-1800/dikadion55-cmd/btc-race-24h-20261201-1800-divya/reward.svg)](https://make.fun/bounty/btc-race-24h-20261201-1800?utm_source=github&utm_medium=readme&utm_campaign=btc-race-24h-20261201-1800)
 
 Entry for `btc-race-24h-20261201-1800`, account @divya-febyanti.
 
